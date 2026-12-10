@@ -118,7 +118,7 @@ for (const dir of readdirSync(join(root, "skills"), { withFileTypes: true })) {
   else if (meta.description.length > 1024) fail(`${skill}: description is ${meta.description.length} chars, max 1024`);
 }
 
-const markdown = execFileSync("git", ["ls-files", "skills/*.md", "README.md"], { cwd: root, encoding: "utf8" })
+const markdown = execFileSync("git", ["ls-files", "skills/*.md", "*.md"], { cwd: root, encoding: "utf8" })
   .split("\n")
   .filter(Boolean);
 for (const p of markdown) {
