@@ -48,8 +48,8 @@ const manifests = {
 const m = Object.fromEntries(Object.entries(manifests).map(([k, p]) => [k, json(p)]));
 
 if (Object.values(m).every(Boolean)) {
-  for (const field of ["name", "version", "description"]) {
-    const values = new Set(Object.values(m).map((x) => x[field]));
+  for (const field of ["name", "version", "description", "keywords", "license", "homepage", "repository"]) {
+    const values = new Set(Object.values(m).map((x) => JSON.stringify(x[field])));
     if (values.size !== 1) {
       fail(`"${field}" differs across manifests: ${Object.entries(m).map(([k, x]) => `${k}=${JSON.stringify(x[field])}`).join(", ")}`);
     }
@@ -60,6 +60,10 @@ if (Object.values(m).every(Boolean)) {
     if (!entry) fail(`${p}: no plugin entry named "${m.claude.name}"`);
     else if (entry.description !== m.claude.description) fail(`${p}: description differs from plugin.json`);
   }
+
+  const claudeMarket = json(".claude-plugin/marketplace.json")?.description;
+  const cursorMarket = json(".cursor-plugin/marketplace.json")?.metadata?.description;
+  if (claudeMarket !== cursorMarket) fail("marketplace descriptions differ between .claude-plugin and .cursor-plugin");
 
   // Paths referenced by each manifest exist.
   const paths = {
