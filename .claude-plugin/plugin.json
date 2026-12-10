@@ -18,7 +18,7 @@
     "billing",
     "mcp"
   ],
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.claude-plugin/mcp.json",
   "userConfig": {
     "api_key": {
       "type": "string",
