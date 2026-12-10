@@ -123,16 +123,3 @@ permissions behind a policy name.
 
 **"Show the latest posts in each feed."** `ListProjects` for a `project_id`, `ListFeeds` for the feed
 ids, then `posts.v1.PostService.ListPosts` per feed with `"pagination.limit": 5`.
-
-## Common mistakes
-
-| Mistake | Fix |
-|---------|-----|
-| Calling an id that is in no reference and came from no search | Ids cannot be guessed, so run `search_endpoints` first |
-| Building a `project_id` from the project name | Call `ListProjects` and take `id` from the response |
-| Sending `org_id` on every call | Leave it out, it defaults to the caller's organization |
-| Nesting `{"pagination": {"limit": 25}}` | Send `{"pagination.limit": 25}` |
-| Searching again after an argument error | The error carries the parameter list, so fix the argument and re-call |
-| Rewriting a failed search as a longer sentence | Try a different noun |
-| Empty `query` to see everything | Expensive and floods context, so search the subject |
-| Assuming a write exists | Read-only, there is no create, update or delete |
