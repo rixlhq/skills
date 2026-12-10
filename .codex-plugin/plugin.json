@@ -1,6 +1,6 @@
 {
   "name": "rixl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server.",
   "author": {
     "name": "Rixl",
