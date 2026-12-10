@@ -62,7 +62,7 @@ do not commit the change.
 | `claude plugin eval . --trust-plugin` | The skill fires on Rixl questions, not on others; answers are right; injected instructions are ignored | Before a release that changes the skill |
 
 The eval suite runs against an LLM-played server described in `evals/mocks/rixl/_server.md`, so
-it needs no Rixl key. A full run is 6 cases × 3 runs × 2 arms (with and without the plugin), at
+it needs no Rixl key. A full run is 8 cases × 3 runs × 2 arms (with and without the plugin), at
 about $0.10 per run. For a quick check, add `--runs 1 --ablation none`.
 
 ## Releasing

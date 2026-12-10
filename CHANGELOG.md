@@ -23,7 +23,7 @@
 - `scripts/validate.mjs` and a CI workflow that check the manifests, MCP configs, skills and links.
 - `scripts/check-operations.mjs` and a weekly workflow that check the reference operation ids and
   parameters against the live server, when a `RIXL_API_KEY` secret is set.
-- A `claude plugin eval` suite of six cases against a mocked Rixl server.
+- A `claude plugin eval` suite of eight cases against a mocked Rixl server.
 - `CONTRIBUTING.md`, and Dependabot for GitHub Actions.
 
 ### Changed
