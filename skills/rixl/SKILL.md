@@ -21,7 +21,9 @@ context until they are needed.
 | `search_endpoints(query, limit)` | Find an operation. Returns matches with `operation_id`, `method`, `path`, `tag` and a parameter list. |
 | `call(operation, args)` | Run one. Pass an `operation_id` from a match as `operation` and its parameters as `args`. |
 
-Search before calling. Operation ids cannot be guessed.
+Operation ids cannot be guessed. Take them from a reference file below or from a search match. An id
+listed in a reference can be called directly without searching first. Search for anything not
+listed, or when a call comes back as an unknown operation.
 
 ```
 search_endpoints {"query": "list videos"}
@@ -76,11 +78,57 @@ that come back on a search match.
 | Users, members, access policies, domains, API keys | Users, Memberships, Access Policies, Custom Domains, API Keys, Passkeys | [account.md](references/account.md) |
 | Support tickets and their messages | Support Tickets, Support Chat | [support.md](references/support.md) |
 
+## Paging
+
+Lists page in one of five ways, and sending the wrong style is a common argument error.
+
+| Style | Params | Used by |
+|-------|--------|---------|
+| Offset | `pagination.limit`, `pagination.offset` | Most lists: feeds, posts, videos, images, invoices, subscription history, API keys, client credentials, support tickets |
+| Bare offset | `limit`, `offset` | Memberships, organization members, membership applications, permission registry |
+| Pages | `page_size`, `page` | `ListDashboards` |
+| Cursor | `after`, `limit` | `ListChatMessages`. Pass the last message id as `after` |
+| Lookback | `days` | Storage and bandwidth usage history |
+
+The top-N analytics operations take a plain `limit`. When the answer needs every item, keep paging
+until a page comes back with fewer items than the limit.
+
+## Time ranges
+
+Timestamps are RFC 3339 in UTC, like `2026-01-15T10:30:00Z`. Work relative periods out from today's
+date. "This month" runs from the first of the month at `00:00:00Z` to now, and "last 7 days" runs from
+seven days ago to now. Say in the answer which period you used.
+
+Most analytics operations take optional `range.start` and `range.end`. Left out, the server picks
+the period, so do not present the figures as all-time or as a specific period unless the response
+says which. `GetDashboardStats` instead requires `time_start` and `time_end`. See
+[analytics.md](references/analytics.md).
+
+## Worked examples
+
+**"What were my top videos this month?"** One call. If the matches carry only ids, read each title
+with `videos.v1.VideoService.GetVideo`.
+
+```
+call {"operation": "analytics.v1.VideosService.GetTopVideos",
+      "args": {"limit": 10, "range.start": "2026-12-01T00:00:00Z", "range.end": "2026-12-10T15:00:00Z"}}
+```
+
+**"Am I over my plan?"** Read the limits with `billing.v1.SubscriptionService.GetSubscription`, then
+current usage with `billing.v1.UsageService.GetStorageUsage` and `GetBandwidthUsage`, and compare.
+
+**"What can Alice do?"** Find her `member_id` in `auth.v1.MembershipService.ListOrganizationMembers`,
+then call `auth.v1.PolicyService.ListUserPolicies` with it. Use `GetPolicy` on a result for the
+permissions behind a policy name.
+
+**"Show the latest posts in each feed."** `ListProjects` for a `project_id`, `ListFeeds` for the feed
+ids, then `posts.v1.PostService.ListPosts` per feed with `"pagination.limit": 5`.
+
 ## Common mistakes
 
 | Mistake | Fix |
 |---------|-----|
-| Calling without searching | Ids cannot be guessed, so run `search_endpoints` first |
+| Calling an id that is in no reference and came from no search | Ids cannot be guessed, so run `search_endpoints` first |
 | Building a `project_id` from the project name | Call `ListProjects` and take `id` from the response |
 | Sending `org_id` on every call | Leave it out, it defaults to the caller's organization |
 | Nesting `{"pagination": {"limit": 25}}` | Send `{"pagination.limit": 25}` |
