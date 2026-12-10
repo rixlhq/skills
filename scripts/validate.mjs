@@ -61,6 +61,13 @@ if (Object.values(m).every(Boolean)) {
     else if (entry.description !== m.claude.description) fail(`${p}: description differs from plugin.json`);
   }
 
+  // The Codex marketplace installs this repository under the same plugin name.
+  const codexEntry = json(".agents/plugins/marketplace.json")?.plugins?.find((x) => x.name === m.claude.name);
+  if (!codexEntry) fail(`.agents/plugins/marketplace.json: no plugin entry named "${m.claude.name}"`);
+  else if (codexEntry.source?.url !== `${m.claude.repository}.git`) {
+    fail(`.agents/plugins/marketplace.json: source url ${codexEntry.source?.url} is not ${m.claude.repository}.git`);
+  }
+
   // The released version has a changelog entry.
   const version = m.claude.version;
   if (!new RegExp(`^## ${version.replace(/\./g, "\\.")}( |$)`, "m").test(read("CHANGELOG.md"))) {
