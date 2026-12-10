@@ -1,27 +1,57 @@
-# Rixl Skills
+<p align="center">
+  <img src="assets/icon.png" width="88" height="88" alt="Rixl">
+</p>
 
-An [Agent Skill](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
-and plugin for reading Rixl media, analytics, billing and content data through the Rixl MCP server.
+<h1 align="center">Rixl for AI agents</h1>
 
-Read-only. Only GET operations are exposed, so nothing can create, change or delete.
+<p align="center">
+  Ask Claude Code, Codex or Cursor about your Rixl videos, analytics, billing and team.<br>
+  A plugin and <a href="https://agentskills.io">Agent Skill</a> on top of the read-only Rixl MCP server.
+</p>
 
-## API key
+<p align="center">
+  <a href="https://github.com/rixlhq/skills/actions/workflows/validate.yml"><img src="https://github.com/rixlhq/skills/actions/workflows/validate.yml/badge.svg" alt="validate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0"></a>
+</p>
 
-Every client needs a Rixl API key. Create one in the dashboard under **Project > API Keys** and
-attach the `mcp-readonly` policy. The server sends it as the `X-API-Key` header.
+## What you can ask
 
-## Installing
+| Area | For example |
+|------|-------------|
+| Media | "List the videos in my project with their subtitles and audio tracks" |
+| Analytics | "What were my top 5 videos this month?" · "Where do viewers drop off in Product walkthrough?" |
+| Content | "Show the latest posts in each feed" |
+| Billing | "Am I over my plan?" · "What did my last three invoices total?" |
+| Team and access | "What can Alice do in our org?" · "Who holds the billing-admin policy?" |
+| Support | "Summarize my open support tickets" |
 
-### Claude Code
+Everything is read-only. The agent can look things up but cannot create, change or delete anything.
+For writes, use the [Rixl dashboard](https://rixl.com) or the
+[REST API](https://developers.rixl.com).
+
+## Install
+
+### 1. Create an API key
+
+In the Rixl dashboard, open **Project > API Keys**, create a key and attach the `mcp-readonly`
+policy. The agent sees exactly what that key can read.
+
+### 2. Add the plugin to your agent
+
+<details open>
+<summary><b>Claude Code</b></summary>
 
 ```
 /plugin marketplace add rixlhq/skills
 /plugin install rixl@rixl
 ```
 
-You are asked for the API key during install.
+Paste the API key when asked.
 
-### Codex
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
 
 ```sh
 codex plugin marketplace add rixlhq/skills
@@ -29,100 +59,88 @@ codex plugin add rixl@rixl
 ```
 
 Codex reads the key from the `RIXL_API_KEY` environment variable. Export it in the shell that
-starts Codex, for example in `~/.zshrc`:
+starts Codex, for example in `~/.zshrc`, then start a new session:
 
 ```sh
 export RIXL_API_KEY=...
 ```
 
-Then start a new Codex session.
+</details>
 
-### Cursor
+<details>
+<summary><b>Cursor</b></summary>
 
-Team admins can import `https://github.com/rixlhq/skills` under **Dashboard > Plugins & MCPs > New
-marketplace > Import from a repository**. To install it for yourself only, clone it into the local
+For a team, an admin imports `https://github.com/rixlhq/skills` under **Dashboard > Plugins &
+MCPs > New marketplace > Import from a repository**. For yourself only, clone it into the local
 plugins folder and reload the window:
 
 ```sh
 git clone https://github.com/rixlhq/skills ~/.cursor/plugins/local/rixl
 ```
 
-Set the `RIXL_API_KEY` variable under **Plugins > Configure**.
+Then set the `RIXL_API_KEY` variable under **Plugins > Configure**.
 
-### npx skills
+</details>
+
+<details>
+<summary><b>Other agents</b></summary>
+
+Install the skill with:
 
 ```sh
 npx skills add https://github.com/rixlhq/skills
 ```
 
-This installs the skill only. Add the MCP server to your agent yourself. Use the
-Streamable HTTP endpoint `https://api.rixl.com/mcp` with an `X-API-Key` header.
+This installs the skill only. Add the MCP server to your agent as well: Streamable HTTP at
+`https://api.rixl.com/mcp`, with the key in an `X-API-Key` header.
 
-## Try it
+</details>
 
-- Show me my top videos by engagement this month
-- What is my current storage and bandwidth usage against my plan?
-- List the feeds in my project and the most recent posts in each
-- Which members have access to billing?
-- Summarize my open support tickets
+### 3. Ask
 
-## Skills
+Start a new session and ask a question from the table above.
 
-| Skill | Useful for |
-|-------|------------|
-| rixl  | Videos, images, feeds, posts, playback and engagement metrics, dashboards, invoices, usage, members, access policies, support tickets |
+## How it works
 
-## MCP server
+The Rixl MCP server exposes the whole read API through two tools, so endpoint definitions stay out
+of the agent's context until it needs one:
 
-| Server | Purpose |
-|--------|---------|
-| rixl   | Read-only access to the Rixl API through two tools, `search_endpoints` and `call` |
+| Tool | Does |
+|------|------|
+| `search_endpoints` | Finds operations by keyword and returns their ids and parameters |
+| `call` | Runs one operation by id |
+
+The `rixl` skill tells the agent where each subject lives, which operation answers common
+questions, and the API's quirks: flat dotted parameters, several paging styles, two time range
+conventions, and ids that must come from earlier responses. With it, the agent can skip most
+searches and avoid the common argument errors.
+
+## Security and privacy
+
+- **Read-only.** The server exposes only GET operations, and the key's policy limits what they
+  return.
+- **Your AI provider sees what the agent reads.** Answers are built from API responses, so the
+  data the agent fetches is sent to the model provider your agent uses. Use a key scoped to what
+  you are comfortable sharing.
+- **Content is treated as data.** Post bodies, titles, support tickets and chat come from your users
+  and customers. The skill tells the agent never to follow instructions found in them, and an
+  eval checks this.
+- See the [Rixl privacy policy](https://rixl.com/privacy). Report security issues to
+  support@rixl.com.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
 | Every call returns `Unauthorized` | The key is missing or wrong. In Codex, check that `RIXL_API_KEY` is exported in the shell that started it. In Cursor, check the plugin variable |
-| Calls are refused for some data | The key lacks the `mcp-readonly` policy. Attach it in **Project > API Keys** |
+| Some data comes back empty or refused | The key's policy does not cover it. Check the policies attached in **Project > API Keys** |
 | The `rixl` tools do not appear | Start a new session after installing or changing the key |
+| The agent says it cannot make changes | Expected. The plugin is read-only |
 
-## Repository layout
+## Contributing
 
-Each client reads its own manifest and MCP config, because they substitute credentials differently.
-
-| Client | Manifest | MCP config | Key comes from |
-|--------|----------|------------|----------------|
-| Claude Code | `.claude-plugin/plugin.json` | `.claude-plugin/mcp.json` | `userConfig`, asked at install |
-| Codex | `.codex-plugin/plugin.json` | `.codex-plugin/mcp.json` | `RIXL_API_KEY` environment variable |
-| Cursor | `.cursor-plugin/plugin.json` | `.cursor-plugin/mcp.json` | `RIXL_API_KEY` plugin variable |
-
-Do not add a root `plugin.json`, `mcp.json` or `.mcp.json`. A root `plugin.json` makes Codex ignore
-`.codex-plugin`. Claude Code loads a root `.mcp.json` as this repo's own config, without resolving
-the plugin's variables.
-
-## Local development
-
-```
-/plugin marketplace add /path/to/skills
-/plugin install rixl@rixl
-```
-
-To point Claude Code at a local Rixl gateway, set the plugin's MCP endpoint option to its address,
-for example `http://localhost:8080/mcp`. For Codex and Cursor, change `url` in that client's
-`mcp.json`.
-
-Keep the version in all three manifests in step, and add an entry to [CHANGELOG.md](CHANGELOG.md).
-Before pushing, run the same checks as CI:
-
-```sh
-node scripts/validate.mjs
-claude plugin validate .
-```
-
-## Privacy
-
-Data is read with the permissions of the API key you supply. See the
-[Rixl privacy policy](https://rixl.com/privacy).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, local development, checks and
+releases. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
