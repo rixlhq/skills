@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rixl": {
+      "url": "https://api.rixl.com/mcp",
+      "headers": {
+        "X-API-Key": "${RIXL_API_KEY}"
+      }
+    }
+  }
+}
