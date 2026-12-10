@@ -1,5 +1,7 @@
 # Rixl Skills
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-rixlhq-skills-ed65920c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-rixlhq-skills-ed65920c)
+
 An [Agent Skill](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 and plugin for reading Rixl media, analytics, billing and content data through the Rixl MCP server.
 
