@@ -11,7 +11,7 @@
   "repository": "https://github.com/rixlhq/skills",
   "license": "Apache-2.0",
   "keywords": ["rixl", "media", "video", "images", "analytics", "billing", "mcp"],
-  "logo": "logo.svg",
+  "logo": "assets/icon.svg",
   "skills": "./skills/",
   "mcpServers": "./.cursor-plugin/mcp.json",
   "variables": {

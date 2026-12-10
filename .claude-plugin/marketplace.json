@@ -1,6 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "rixl",
+  "description": "Rixl plugins for reading media, analytics, billing and content data through the Rixl MCP server.",
   "owner": {
     "name": "Rixl",
     "url": "https://rixl.com"
