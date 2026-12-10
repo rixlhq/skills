@@ -1,7 +1,11 @@
 {
   "name": "rixl",
   "owner": {
-    "name": "Rixl"
+    "name": "Rixl",
+    "email": "support@rixl.com"
+  },
+  "metadata": {
+    "description": "Rixl plugins for reading media, analytics, billing and content data through the Rixl MCP server."
   },
   "plugins": [
     {

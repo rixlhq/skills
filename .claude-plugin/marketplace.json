@@ -4,6 +4,7 @@
   "description": "Rixl plugins for reading media, analytics, billing and content data through the Rixl MCP server.",
   "owner": {
     "name": "Rixl",
+    "email": "support@rixl.com",
     "url": "https://rixl.com"
   },
   "plugins": [
