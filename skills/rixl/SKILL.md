@@ -1,6 +1,6 @@
 ---
 name: rixl
-description: Read media, analytics, billing and content data from a Rixl organization through the Rixl MCP server. Use for questions about videos, images, feeds, posts, playback and engagement metrics, dashboards, invoices, usage, members, access policies and support tickets.
+description: Read media, analytics, billing and content data from a Rixl organization through the Rixl MCP server. Use whenever the user asks about their Rixl videos, images, feeds, posts, playback and engagement metrics, dashboards, invoices, plans, subscriptions, storage and bandwidth usage, members, access policies, API keys or support tickets. Read-only, so it cannot create, change or delete anything.
 ---
 
 # Rixl
@@ -77,6 +77,16 @@ that come back on a search match.
 | Invoices, usage, plans, subscriptions, payments | Invoices, Usage, Plans, Subscriptions, Payments | [billing.md](references/billing.md) |
 | Users, members, access policies, domains, API keys | Users, Memberships, Access Policies, Custom Domains, API Keys, Passkeys | [account.md](references/account.md) |
 | Support tickets and their messages | Support Tickets, Support Chat | [support.md](references/support.md) |
+
+## Answering
+
+Lead with the answer, not the calls you made. Name things by their title or name, and give an id
+only when the user needs it to act. Give units for sizes and durations, converting raw bytes or
+seconds into readable ones. Say which organization, project and period the figures cover. Show raw
+JSON only when asked.
+
+When a call fails, say what failed and why, in one line, before you try something else. Do not
+present a partial result as complete.
 
 ## Paging
 
