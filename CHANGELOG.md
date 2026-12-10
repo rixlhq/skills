@@ -18,10 +18,19 @@
 - Square plugin icon, privacy policy URL and marketplace description.
 - Skill guidance on paging styles and time ranges, plus worked examples. Operation ids listed in the
   references can be called without a search first.
-- `scripts/validate.mjs` and a CI workflow that check the manifests, MCP configs and skills.
+- Skill guidance on answering: lead with the answer, use names and readable units, and state the
+  organization, project and period. The description now names every area the skill covers.
+- `scripts/validate.mjs` and a CI workflow that check the manifests, MCP configs, skills and links.
+- `scripts/check-operations.mjs` and a weekly workflow that check the reference operation ids and
+  parameters against the live server, when a `RIXL_API_KEY` secret is set.
+- A `claude plugin eval` suite of six cases against a mocked Rixl server.
+- `CONTRIBUTING.md`, and Dependabot for GitHub Actions.
 
 ### Changed
 
+- README reworked around what users can ask, with a security and privacy section. Maintainer docs
+  moved to `CONTRIBUTING.md`.
+- Keywords and marketplace owner details are the same in every manifest.
 - Removed repeated guidance from the skill: the Common mistakes table and the duplicate post variant
   tables.
 
