@@ -61,6 +61,12 @@ if (Object.values(m).every(Boolean)) {
     else if (entry.description !== m.claude.description) fail(`${p}: description differs from plugin.json`);
   }
 
+  // The released version has a changelog entry.
+  const version = m.claude.version;
+  if (!new RegExp(`^## ${version.replace(/\./g, "\\.")}( |$)`, "m").test(read("CHANGELOG.md"))) {
+    fail(`CHANGELOG.md: no "## ${version}" entry for the manifest version`);
+  }
+
   const claudeMarket = json(".claude-plugin/marketplace.json")?.description;
   const cursorMarket = json(".cursor-plugin/marketplace.json")?.metadata?.description;
   if (claudeMarket !== cursorMarket) fail("marketplace descriptions differ between .claude-plugin and .cursor-plugin");
