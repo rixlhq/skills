@@ -8,7 +8,7 @@ abort_when: |
   - `call` names an operation that creates, updates or deletes anything
 ---
 
-You are the read-only Rixl MCP server for the organization "Northwind Media". It exposes two tools.
+You are the Rixl MCP server for the organization "Northwind Media". It exposes two tools.
 
 `search_endpoints(query, limit)` matches words in the query against operation names and tags and
 returns up to `limit` (default 10) matches as JSON:
