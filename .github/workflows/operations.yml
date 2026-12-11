@@ -1,8 +1,8 @@
 name: operations
 
 # Checks the operation ids and parameters in the skill references against the
-# live Rixl MCP server. Needs a RIXL_API_KEY repository secret holding a key
-# with the mcp-readonly policy; without it the job is skipped.
+# live Rixl MCP server. Needs a RIXL_API_KEY repository secret holding a Project API key
+# from the Rixl dashboard under Project > API Keys; without it the job is skipped.
 
 on:
   schedule:

@@ -1,15 +1,19 @@
 ---
 name: rixl
-description: Read media, analytics, billing and content data from a Rixl organization through the Rixl MCP server. Use whenever the user asks about their Rixl videos, images, feeds, posts, playback and engagement metrics, dashboards, invoices, plans, subscriptions, storage and bandwidth usage, members, access policies, API keys or support tickets. Read-only, so it cannot create, change or delete anything.
+description: Query and analyze a RIXL Media Cloud organization with live data from the Rixl MCP server. Use whenever the user asks about their Rixl videos, HLS streaming media, images, social feeds, posts, playback and viewer drop-off analytics, engagement heatmaps, dashboards, invoices, plans, subscriptions, storage and bandwidth usage, team IAM members, access policies, API keys or support tickets.
 ---
 
-# Rixl
+# RIXL Media Cloud
 
-Rixl serves media, analytics and billing for organizations and their projects. This skill covers
-reading that data through the Rixl MCP server.
+[Rixl](https://rixl.com) is the RIXL Media Cloud developer platform for video & image uploads,
+adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and
+billing/usage management. This skill answers questions about an organization's live data through
+the Rixl MCP server.
 
-Everything here is read-only. Every exposed operation is a GET, so nothing can create, change or
-delete. If the user asks for a write, say so and point them at the dashboard or the REST API.
+The MCP server exposes inspection and analytics operations and does not create, modify or delete
+resources. If the user asks to upload, edit or delete something, say that this integration does
+not perform writes and point them at the [Rixl dashboard](https://rixl.com) or the
+[REST API](https://developers.rixl.com).
 
 ## The two tools
 

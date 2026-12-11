@@ -1,7 +1,7 @@
 {
   "name": "rixl",
-  "version": "0.1.1",
-  "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server.",
+  "version": "0.1.2",
+  "description": "RIXL Media Cloud plugin for Claude Code, Codex, and Cursor: inspect video & image uploads, adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and billing/usage management through the Rixl MCP server.",
   "author": {
     "name": "Rixl",
     "email": "support@rixl.com",
@@ -12,19 +12,29 @@
   "license": "Apache-2.0",
   "keywords": [
     "rixl",
-    "media",
+    "rixl-media-cloud",
+    "media-cloud",
     "video",
+    "hls",
+    "video-analytics",
     "images",
+    "feeds",
     "analytics",
+    "iam",
     "billing",
-    "mcp"
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
   ],
   "skills": "./skills/",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
-    "displayName": "Rixl",
-    "shortDescription": "Rixl media, analytics and billing",
-    "longDescription": "Read a Rixl organization's videos, images, feeds and posts, their playback and engagement metrics, and its invoices, usage and subscription, through the Rixl MCP server. Read-only: every exposed operation is a GET.",
+    "displayName": "RIXL Media Cloud",
+    "shortDescription": "RIXL Media Cloud analytics, media, feeds, IAM and billing",
+    "longDescription": "Connect your AI agent to RIXL Media Cloud — the developer platform for video & image uploads, adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and billing/usage management. Ask plain-language questions and get live answers through the Rixl MCP server.",
     "developerName": "Rixl",
     "category": "Developer Tools",
     "capabilities": [
@@ -34,7 +44,7 @@
     "privacyPolicyURL": "https://rixl.com/privacy",
     "termsOfServiceURL": "https://rixl.com/terms",
     "defaultPrompt": [
-      "Show me my top videos by engagement this month",
+      "Which of my videos had the most views and where do viewers drop off?",
       "What is my current storage and bandwidth usage against my plan?",
       "List the feeds in my project and the most recent posts in each"
     ],
