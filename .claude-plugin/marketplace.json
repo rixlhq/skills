@@ -1,7 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "rixl",
-  "description": "Rixl plugins for reading media, analytics, billing and content data through the Rixl MCP server.",
+  "description": "Official Rixl plugins for Claude Code, Codex and Cursor: ask about video analytics, media, feeds, billing and team access in your Rixl organization.",
   "owner": {
     "name": "Rixl",
     "email": "support@rixl.com",
@@ -11,7 +11,7 @@
     {
       "name": "rixl",
       "source": "./",
-      "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server."
+      "description": "Ask your AI agent about your Rixl video analytics, viewer drop-off, top content, videos, images and feeds, storage and bandwidth usage, invoices and team access, with live data from the Rixl MCP server."
     }
   ]
 }

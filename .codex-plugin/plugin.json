@@ -1,7 +1,7 @@
 {
   "name": "rixl",
   "version": "0.1.1",
-  "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server.",
+  "description": "Ask your AI agent about your Rixl video analytics, viewer drop-off, top content, videos, images and feeds, storage and bandwidth usage, invoices and team access, with live data from the Rixl MCP server.",
   "author": {
     "name": "Rixl",
     "email": "support@rixl.com",
@@ -12,19 +12,26 @@
   "license": "Apache-2.0",
   "keywords": [
     "rixl",
-    "media",
     "video",
+    "video-analytics",
+    "media",
     "images",
+    "feeds",
     "analytics",
     "billing",
-    "mcp"
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
   ],
   "skills": "./skills/",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Rixl",
-    "shortDescription": "Rixl media, analytics and billing",
-    "longDescription": "Read a Rixl organization's videos, images, feeds and posts, their playback and engagement metrics, and its invoices, usage and subscription, through the Rixl MCP server. Read-only: every exposed operation is a GET.",
+    "shortDescription": "Video analytics, media and billing for Rixl",
+    "longDescription": "Ask about your Rixl organization in plain language: your top videos, images and posts, where viewers drop off, playback and engagement trends, what is in each project and feed, storage and bandwidth against your plan, invoices, and who has access to what. Answers come from your live Rixl data through the Rixl MCP server.",
     "developerName": "Rixl",
     "category": "Developer Tools",
     "capabilities": [
@@ -34,9 +41,9 @@
     "privacyPolicyURL": "https://rixl.com/privacy",
     "termsOfServiceURL": "https://rixl.com/terms",
     "defaultPrompt": [
-      "Show me my top videos by engagement this month",
-      "What is my current storage and bandwidth usage against my plan?",
-      "List the feeds in my project and the most recent posts in each"
+      "Which of my videos had the most views this month?",
+      "Where do viewers drop off in my latest video?",
+      "Am I close to my plan's storage or bandwidth limit?"
     ],
     "brandColor": "#000000",
     "composerIcon": "./assets/icon.svg",
