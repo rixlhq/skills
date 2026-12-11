@@ -1,12 +1,5 @@
 # Changelog
 
-## Unreleased
-
-### Changed
-
-- README: an example exchange, a section per use case with example questions in place of the
-  single table, and an FAQ.
-
 ## 0.1.2 - 2026-12-11
 
 ### Changed
