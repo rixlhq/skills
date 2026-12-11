@@ -15,7 +15,7 @@
 
 ### Added
 
-- Square plugin icon, privacy policy URL and marketplace description.
+- Square plugin icon (the rixl.com favicon), privacy policy URL and marketplace description.
 - Skill guidance on paging styles and time ranges, plus worked examples. Operation ids listed in the
   references can be called without a search first.
 - Skill guidance on answering: lead with the answer, use names and readable units, and state the
