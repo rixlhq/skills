@@ -22,7 +22,7 @@ jobs:
     env:
       RIXL_API_KEY: ${{ secrets.RIXL_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.RIXL_API_KEY != ''
       - uses: actions/setup-node@v4
         if: env.RIXL_API_KEY != ''
