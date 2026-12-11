@@ -28,9 +28,11 @@
 
 ### Changed
 
-- README reworked around what users can ask, with a security and privacy section. Maintainer docs
-  moved to `CONTRIBUTING.md`.
-- Keywords and marketplace owner details are the same in every manifest.
+- README reworked around use cases, with example questions for each, an FAQ and a security and
+  privacy section. Maintainer docs moved to `CONTRIBUTING.md`.
+- Plugin, marketplace and skill descriptions now say what you can ask about rather than how access
+  works. Keywords cover the use cases and supported agents, and are the same in every manifest.
+- Codex starter prompts cover top videos, viewer drop-off and plan limits.
 - Removed repeated guidance from the skill: the Common mistakes table and the duplicate post variant
   tables.
 
