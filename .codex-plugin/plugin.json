@@ -38,7 +38,7 @@
       "What is my current storage and bandwidth usage against my plan?",
       "List the feeds in my project and the most recent posts in each"
     ],
-    "brandColor": "#A5FF4A",
+    "brandColor": "#000000",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg",
     "screenshots": []
