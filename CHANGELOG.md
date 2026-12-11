@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+
+### Changed
+
+- Plugin, marketplace and skill descriptions now say what you can ask about rather than how access
+  works. Keywords cover the use cases and supported agents.
+- Codex starter prompts cover top videos, viewer drop-off and plan limits.
+- README reworked around use cases, with example questions for each and an FAQ.
+
 ## 0.1.1 - 2026-12-10
 
 ### Fixed

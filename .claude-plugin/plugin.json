@@ -2,7 +2,7 @@
   "name": "rixl",
   "displayName": "Rixl",
   "description": "Ask your AI agent about your Rixl video analytics, viewer drop-off, top content, videos, images and feeds, storage and bandwidth usage, invoices and team access, with live data from the Rixl MCP server.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Rixl",
     "url": "https://rixl.com"
