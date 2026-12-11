@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.rixl/mcp",
+  "title": "RIXL Media Cloud",
+  "description": "Video & image hosting, HLS streaming, subtitles, audio tracks, viewer analytics, feeds & webhooks.",
+  "version": "0.4.0",
+  "websiteUrl": "https://rixl.com",
+  "repository": {
+    "url": "https://github.com/rixlhq/skills",
+    "source": "github",
+    "id": "1379290760"
+  },
+  "icons": [
+    {
+      "src": "https://rixl.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://rixl.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.rixl.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional RIXL Project API key from Project > API Keys for authenticated call operations; discovery and search_endpoints work without a key.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
