@@ -1,7 +1,7 @@
 {
   "name": "rixl",
   "displayName": "Rixl",
-  "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server.",
+  "description": "Ask your AI agent about your Rixl video analytics, viewer drop-off, top content, videos, images and feeds, storage and bandwidth usage, invoices and team access, with live data from the Rixl MCP server.",
   "version": "0.1.1",
   "author": {
     "name": "Rixl",
@@ -14,12 +14,19 @@
   "icon": "./assets/icon.png",
   "keywords": [
     "rixl",
-    "media",
     "video",
+    "video-analytics",
+    "media",
     "images",
+    "feeds",
     "analytics",
     "billing",
-    "mcp"
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
   ],
   "mcpServers": "./.claude-plugin/mcp.json",
   "userConfig": {
