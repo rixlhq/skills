@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks every operation id and parameter listed in skills/*/references/*.md
-// against the live Rixl MCP server. Needs a key with the mcp-readonly policy.
+// against the live Rixl MCP server. Needs a Project API key.
 //
 //   RIXL_API_KEY=... node scripts/check-operations.mjs
 //   RIXL_MCP_URL=http://localhost:8080/mcp RIXL_API_KEY=... node scripts/check-operations.mjs
@@ -16,7 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const url = process.env.RIXL_MCP_URL || "https://api.rixl.com/mcp";
 const key = process.env.RIXL_API_KEY;
 if (!key) {
-  console.error("Set RIXL_API_KEY to a key with the mcp-readonly policy.");
+  console.error("Set RIXL_API_KEY to a Project API key from the Rixl dashboard under Project > API Keys.");
   process.exit(2);
 }
 

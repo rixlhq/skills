@@ -5,13 +5,13 @@
     "email": "support@rixl.com"
   },
   "metadata": {
-    "description": "Rixl plugins for reading media, analytics, billing and content data through the Rixl MCP server."
+    "description": "Official RIXL Media Cloud plugins for Claude Code, Codex, and Cursor: query video & image media, adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and billing/usage through the Rixl MCP server."
   },
   "plugins": [
     {
       "name": "rixl",
       "source": "./",
-      "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server."
+      "description": "RIXL Media Cloud plugin for Claude Code, Codex, and Cursor: inspect video & image uploads, adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and billing/usage management through the Rixl MCP server."
     }
   ]
 }

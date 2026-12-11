@@ -1,8 +1,8 @@
 {
   "name": "rixl",
-  "displayName": "Rixl",
-  "description": "Read media, analytics, billing and content data from Rixl with platform guidance Skills and the Rixl MCP server.",
-  "version": "0.1.1",
+  "displayName": "RIXL Media Cloud",
+  "description": "RIXL Media Cloud plugin for Claude Code, Codex, and Cursor: inspect video & image uploads, adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and billing/usage management through the Rixl MCP server.",
+  "version": "0.1.2",
   "author": {
     "name": "Rixl",
     "url": "https://rixl.com"
@@ -14,19 +14,29 @@
   "icon": "./assets/icon.png",
   "keywords": [
     "rixl",
-    "media",
+    "rixl-media-cloud",
+    "media-cloud",
     "video",
+    "hls",
+    "video-analytics",
     "images",
+    "feeds",
     "analytics",
+    "iam",
     "billing",
-    "mcp"
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor"
   ],
   "mcpServers": "./.claude-plugin/mcp.json",
   "userConfig": {
     "api_key": {
       "type": "string",
       "title": "Rixl API key",
-      "description": "Project API key with the mcp-readonly policy attached. Create one in the Rixl dashboard under Project > API Keys.",
+      "description": "Project API key from the Rixl dashboard under Project > API Keys.",
       "sensitive": true,
       "required": true
     },

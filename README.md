@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/icon.png" width="88" height="88" alt="Rixl">
+  <img src="assets/icon.png" width="88" height="88" alt="RIXL Media Cloud">
 </p>
 
-<h1 align="center">Rixl for AI agents</h1>
+<h1 align="center">RIXL Media Cloud for AI agents</h1>
 
 <p align="center">
-  Ask Claude Code, Codex or Cursor about your Rixl videos, analytics, billing and team.<br>
-  A plugin and <a href="https://agentskills.io">Agent Skill</a> on top of the read-only Rixl MCP server.
+  Ask Claude Code, Codex or Cursor about your Rixl videos, HLS streaming, viewer analytics, social feeds, team IAM and billing.<br>
+  An official plugin and <a href="https://agentskills.io">Agent Skill</a> powered by the Rixl MCP server.
 </p>
 
 <p align="center">
@@ -14,27 +14,31 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0"></a>
 </p>
 
+[Rixl](https://rixl.com) (**RIXL Media Cloud**) is a developer platform for video & image uploads,
+adaptive HLS streaming, viewer drop-off & engagement analytics, social feeds, team IAM, and
+billing/usage management. This repository connects your AI agent to your live Rixl organization so
+you can investigate media, playback performance, team access and spend in plain language.
+
 ## What you can ask
 
 | Area | For example |
 |------|-------------|
-| Media | "List the videos in my project with their subtitles and audio tracks" |
-| Analytics | "What were my top 5 videos this month?" · "Where do viewers drop off in Product walkthrough?" |
-| Content | "Show the latest posts in each feed" |
-| Billing | "Am I over my plan?" · "What did my last three invoices total?" |
-| Team and access | "What can Alice do in our org?" · "Who holds the billing-admin policy?" |
+| Video & image media | "List the videos in my project with their subtitles, chapters and audio tracks" |
+| Viewer drop-off & analytics | "What were my top 5 videos this month?" · "Where do viewers drop off in Product walkthrough?" |
+| Social feeds | "Show the latest posts in each feed" · "Which feed got the most engagement last week?" |
+| Billing & usage | "Am I over my plan's storage or bandwidth limit?" · "What did my last three invoices total?" |
+| Team IAM | "What can Alice do in our org?" · "Who holds the billing-admin policy?" |
 | Support | "Summarize my open support tickets" |
 
-Everything is read-only. The agent can look things up but cannot create, change or delete anything.
-For writes, use the [Rixl dashboard](https://rixl.com) or the
-[REST API](https://developers.rixl.com).
+For creating, uploading, or modifying resources in RIXL Media Cloud, use the
+[Rixl dashboard](https://rixl.com) or the [REST API](https://developers.rixl.com).
 
 ## Install
 
 ### 1. Create an API key
 
-In the Rixl dashboard, open **Project > API Keys**, create a key and attach the `mcp-readonly`
-policy. The agent sees exactly what that key can read.
+Create a Project API key from the Rixl dashboard under **Project > API Keys**. The agent accesses
+what that key's policies allow.
 
 ### 2. Add the plugin to your agent
 
@@ -102,8 +106,8 @@ Start a new session and ask a question from the table above.
 
 ## How it works
 
-The Rixl MCP server exposes the whole read API through two tools, so endpoint definitions stay out
-of the agent's context until it needs one:
+The Rixl MCP server exposes the platform's inspection and analytics operations through two tools, so
+endpoint definitions stay out of the agent's context until it needs one:
 
 | Tool | Does |
 |------|------|
@@ -117,9 +121,9 @@ searches and avoid the common argument errors.
 
 ## Security and privacy
 
-- **Read-only.** The server exposes only GET operations, and the key's policy limits what they
-  return.
-- **Your AI provider sees what the agent reads.** Answers are built from API responses, so the
+- **Access follows your API key.** Your key's IAM policies control what the agent can inspect.
+  Revoke or narrow a key in **Project > API Keys** at any time.
+- **Your AI provider sees what the agent queries.** Answers are built from API responses, so the
   data the agent fetches is sent to the model provider your agent uses. Use a key scoped to what
   you are comfortable sharing.
 - **Content is treated as data.** Post bodies, titles, support tickets and chat come from your users
@@ -135,7 +139,7 @@ searches and avoid the common argument errors.
 | Every call returns `Unauthorized` | The key is missing or wrong. In Codex, check that `RIXL_API_KEY` is exported in the shell that started it. In Cursor, check the plugin variable |
 | Some data comes back empty or refused | The key's policy does not cover it. Check the policies attached in **Project > API Keys** |
 | The `rixl` tools do not appear | Start a new session after installing or changing the key |
-| The agent says it cannot make changes | Expected. The plugin is read-only |
+| The agent says it cannot upload, edit or delete | Expected. Use the [Rixl dashboard](https://rixl.com) or [REST API](https://developers.rixl.com) for writes |
 
 ## Contributing
 

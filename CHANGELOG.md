@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+
+### Changed
+
+- Positioned the plugin, skill, marketplaces, and README around **RIXL Media Cloud** capabilities:
+  video & image uploads, adaptive HLS streaming, viewer drop-off & engagement analytics, social
+  feeds, team IAM, and billing/usage management.
+- Simplified API key setup copy across manifests, docs, and workflows to reference a Project API key
+  from **Project > API Keys**.
+- Expanded manifest keywords and aligned `evals/write-refused` and mock server copy with the updated
+  skill messaging.
+
 ## 0.1.1 - 2026-12-10
 
 ### Fixed
